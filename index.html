@@ -41,9 +41,7 @@
 .vps-wrap .loading-progress::after{content:"";display:block;width:40%;height:100%;border-radius:inherit;background:linear-gradient(90deg,transparent,var(--accent),var(--accent-2),transparent);animation:opsgo-progress 1.5s ease-in-out infinite}
 @keyframes opsgo-spin{to{transform:rotate(360deg)}}
 @keyframes opsgo-progress{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
-@media(prefers-reduced-motion:reduce){.vps-wrap .loading-ring,.vps-wrap .loading-ring::after,.vps-wrap .loading-progress::after{animation-duration:3s}}body:not(.opsgo-loaded)::before{content:"Загрузка может длиться до 10 секунд";position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding-top:74px;text-align:center;background:rgba(23,25,31,.97);color:#dfe4e9;font:700 18px/1.5 "Lucida Sans Unicode","Lucida Grande",sans-serif;animation:opsgo-loading-fade .25s ease both}
-body:not(.opsgo-loaded)::after{content:"";position:fixed;z-index:99999;left:calc(50% - 24px);top:calc(50% - 58px);width:48px;height:48px;border:3px solid rgba(93,206,198,.2);border-top-color:#5dcec6;border-right-color:#86dcd6;border-radius:50%;box-shadow:0 0 24px rgba(93,206,198,.18);animation:opsgo-spin .85s linear infinite}
-@keyframes opsgo-loading-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.vps-wrap .loading-ring,.vps-wrap .loading-ring::after,.vps-wrap .loading-progress::after{animation-duration:3s}}
 
 
 
@@ -333,11 +331,11 @@ article:has(.vps-wrap) .ipsComment_content, article:has(.vps-wrap) [data-role="c
 article:has(.vps-wrap) aside.ipsComment_author{display:none!important}
 article:has(.vps-wrap) .cAuthorPane{display:none!important}
 article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline-start:0!important}
-</style></head><body><div class="vps-wrap"><div class="wrap"><div class="hero"><h1 id="opsgo-title">Общие правила для сотрудников государственных организаций</h1><p id="opsgo-preamble">ОПСГО · Государственные организации первого сервера</p><div class="rules-divider">&nbsp;</div></div><div class="toc" id="opsgo-toc"><h2>Содержание</h2><div class="toc-count" id="toc-count">Загрузка…</div><div class="toc-grid" id="toc-grid"></div></div><div id="opsgo-sections"><div class="section"><p>Загружаем правила из таблицы…</p></div></div><div class="footer"><b>ОПСГО · MTA Province</b><div id="opsgo-signature" style="white-space:pre-line;margin-top:12px;"></div></div></div></div><script>
+</style></head><body><div class="vps-wrap"><div class="wrap"><div class="hero"><h1 id="opsgo-title">Общие правила для сотрудников государственных организаций</h1><p id="opsgo-preamble">ОПСГО · Государственные организации первого сервера</p><div class="rules-divider">&nbsp;</div></div><div class="toc" id="opsgo-toc"><h2>Содержание</h2><div class="toc-count" id="toc-count">Загрузка…</div><div class="toc-grid" id="toc-grid"></div></div><div class="loading-card" id="loading-card" role="status" aria-live="polite"><div class="loading-ring" aria-hidden="true"></div><div class="loading-title">Загружаем правила</div><div class="loading-copy">Загрузка может длиться до 10 секунд</div><div class="loading-progress" aria-hidden="true"></div></div><div id="opsgo-sections" hidden><div class="section"><p>Загружаем правила из таблицы…</p></div></div><div class="footer"><b>ОПСГО · MTA Province</b><div id="opsgo-signature" style="white-space:pre-line;margin-top:12px;"></div></div></div></div><script>
 (() => {
   const endpoint = "https://script.google.com/macros/s/AKfycbwFdncxLMsno00RRcygczsgAQTovOv2UIpcd9dIMC1PTVeq2rTp1AZ06TlqaDg_cKnlZQ/exec";
   const tocGrid = document.getElementById("toc-grid");
-  const sectionRoot = document.getElementById("opsgo-sections");
+  const sectionRoot = document.getElementById("opsgo-sections"); const loadingCard = document.getElementById("loading-card");
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -347,7 +345,7 @@ article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline
   }
 
   function render(data) {
-    if (!data || !Array.isArray(data.sections)) throw new Error("Ответ таблицы имеет неверный формат.");
+    if (!data || !Array.isArray(data.sections)) throw new Error("Ответ таблицы имеет неверный формат."); loadingCard.hidden = true; sectionRoot.hidden = false; loadingCard.hidden = true; sectionRoot.hidden = false;
     if (data.title) {
       document.getElementById("opsgo-title").textContent = data.title;
       document.title = data.title + " — ОПСГО";
@@ -397,8 +395,8 @@ article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline
     });
   }
 
-  function showError(message) {
-    document.body.classList.add("opsgo-loaded");
+  function showError(message) { loadingCard.hidden = true; sectionRoot.hidden = false;
+    
     sectionRoot.replaceChildren(element("div", "section", "Не удалось загрузить данные: " + message));
   }
 
@@ -409,7 +407,7 @@ article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline
 
   const callback = "__opsgoTableData";
   window[callback] = data => {
-    document.body.classList.add("opsgo-loaded");
+    
     try { render(data); } catch (error) { showError(error.message || String(error)); }
     delete window[callback];
   };
