@@ -194,7 +194,7 @@
     transform:scale(1.1);
   }
 .vps-wrap .rule-line p{font-size:14.5px;font-weight:600;color:#dddddd}
-.vps-wrap .rule-line p b{color:#fff}
+.vps-wrap .rule-line p b{color:#dddddd}
 .vps-wrap .pun{
     display:inline-block;
     font-size:12.5px;font-weight:700;
@@ -249,13 +249,14 @@
     border-radius:7px;padding:5px 6px;
     transition:transform .12s ease, background .2s ease, color .2s ease, border-color .2s ease;
   }
+    
 .vps-wrap .note-copy:hover{transform:translateY(-1px);border-color:var(--accent)}
 .vps-wrap .note-copy:active{transform:scale(.92)}
 .vps-wrap .note-copy.copied{
     background:var(--accent);color:#0f1418;border-color:var(--accent);
     transform:scale(1.15);
   }
-.vps-wrap details.note .body b{color:#dddddd}
+.vps-wrap details.note .body b{color:#dddddd}.vps-wrap .colored-list{margin:0 0 0 22px;padding:0;list-style-type:circle;color:#dddddd}.vps-wrap .colored-list li{margin:7px 0;color:#dddddd}.vps-wrap .colored-sanction{color:#9999ff}.vps-wrap .colored-muted{color:#95a5a6}
 .vps-wrap details.note .body ul{margin:6px 0 4px 18px}
 .vps-wrap details.note .body li{margin:5px 0}
 .vps-wrap details.note .body p + p{margin-top:8px}
@@ -315,7 +316,7 @@
   .vps-wrap .rule-line .id { display:inline-flex; flex:0 0 48px; min-height:32px; align-items:center; justify-content:center; padding:4px 3px; font-size:13px; line-height:1.2; touch-action:manipulation; }
   .vps-wrap .rule-copy { min-width:0; flex:1; overflow-wrap:anywhere; }
   .vps-wrap .rule-copy > strong { display:block; margin:0 0 5px; color:var(--text); font-size:14.5px; line-height:1.4; }
-  .vps-wrap .rule-line p { display:block; margin:0; color:#fff; font-size:14px; line-height:1.5; font-weight:600; overflow-wrap:anywhere; }
+  .vps-wrap .rule-line p { display:block; margin:0; color:#dddddd; font-size:14px; line-height:1.5; font-weight:600; overflow-wrap:anywhere; }
   .vps-wrap .pun { display:inline-block; max-width:100%; margin:8px 0 0; padding:4px 8px; white-space:normal; font-size:12px; line-height:1.4; }
   .vps-wrap details.note { margin:10px 0 0 57px; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:9px; background:var(--card-2); }
   .vps-wrap details.note summary { display:flex; gap:8px; padding:9px 10px; font-size:12px; }
@@ -362,25 +363,8 @@ article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline
     return node;
   }
 
-    function renderColoredText(target, text) {
-    const terms = /(ОПСГО|беседа|предупреждение|выговор|увольнение|общий чёрный список|общий черный список|рецидив нарушения|обзвон|официальный ресурс проекта|беспристрастность|следящая администрация)/giu;
-    String(text || "").split("\n").forEach((rawLine, lineIndex) => {
-      if (lineIndex) target.append(document.createElement("br"));
-      let line = rawLine;
-      const bullet = line.match(/^(\s*[•◦▪–—-]\s*)/);
-      if (bullet) {
-        target.append(element("span", "colored-bullet", bullet[1]));
-        line = line.slice(bullet[1].length);
-        const split = line.match(/^(.*?)(\s[-–—]\s)(.*)$/);
-        if (split) { target.append(element("span", "colored-sanction", split[1])); target.append(element("span", "colored-muted", split[2] + split[3])); return; }
-      }
-      if (/^\s*\|?\s*Наказание\b/i.test(line)) { target.append(element("span", "colored-sanction", line)); return; }
-      line.split(terms).forEach(chunk => {
-        if (/^(ОПСГО|беседа|предупреждение|выговор|увольнение|общий чёрный список|общий черный список|рецидив нарушения|обзвон|официальный ресурс проекта|беспристрастность|следящая администрация)$/iu.test(chunk)) target.append(element("span", "colored-sanction", chunk));
-        else if (chunk) target.append(document.createTextNode(chunk));
-      });
-    });
-  }
+      function renderColoredText(target,text){const terms=/(ОПСГО|беседа|предупреждение|выговор|увольнение|общий чёрный список|общий черный список|рецидив нарушения|обзвон|официальный ресурс проекта|беспристрастность|следящая администрация)/giu;let list=null;const paint=(parent,value)=>{const split=value.trim().match(/^(.*?)(\s[-–—]\s)(.*)$/);if(split&&/^(беседа|предупреждение|выговор|увольнение|общий чёрный список|общий черный список)$/iu.test(split[1])){parent.append(element("span","colored-sanction",split[1]),element("span","colored-muted",split[2]+split[3]));return}value.split(terms).forEach(part=>{if(/^(ОПСГО|беседа|предупреждение|выговор|увольнение|общий чёрный список|общий черный список|рецидив нарушения|обзвон|официальный ресурс проекта|беспристрастность|следящая администрация)$/iu.test(part))parent.append(element("span","colored-sanction",part));else if(part)parent.append(document.createTextNode(part))})};String(text||"").split("
+").forEach(raw=>{const bullet=raw.match(/^\s*[•◦▪]\s*(.*)$/);if(bullet){if(!list){list=element("ul","colored-list");target.append(list)}const li=element("li");paint(li,bullet[1]);list.append(li)}else{list=null;if(!raw.trim())target.append(document.createElement("br"));else paint(target,raw.trim())}})}
   function render(data) {
     if (!data || !Array.isArray(data.sections)) throw new Error("Ответ таблицы имеет неверный формат."); loadingCard.hidden = true; sectionRoot.hidden = false; loadingCard.hidden = true; sectionRoot.hidden = false;
     if (data.title) {
