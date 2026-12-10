@@ -32,7 +32,21 @@
       linear-gradient(160deg, #1f242b 0%, #171b21 100%);
     border:1px solid var(--border);
     margin-bottom:34px;
-  }
+  }.vps-wrap .loading-card{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:26px;margin:0 0 26px;text-align:center}
+.vps-wrap .loading-ring{position:relative;width:48px;height:48px;border:3px solid rgba(93,206,198,.18);border-top-color:var(--accent);border-right-color:var(--accent);border-radius:50%;animation:opsgo-spin .9s linear infinite}
+.vps-wrap .loading-ring::after{content:"";position:absolute;inset:6px;border:2px solid rgba(93,206,198,.15);border-bottom-color:var(--accent-2);border-radius:50%;animation:opsgo-spin .7s linear infinite reverse}
+.vps-wrap .loading-title{font-size:18px;font-weight:700;color:var(--text)}
+.vps-wrap .loading-copy{color:var(--muted)}
+.vps-wrap .loading-progress{width:min(360px,90%);height:4px;overflow:hidden;border-radius:4px;background:var(--card-2)}
+.vps-wrap .loading-progress::after{content:"";display:block;width:40%;height:100%;border-radius:inherit;background:linear-gradient(90deg,transparent,var(--accent),var(--accent-2),transparent);animation:opsgo-progress 1.5s ease-in-out infinite}
+@keyframes opsgo-spin{to{transform:rotate(360deg)}}
+@keyframes opsgo-progress{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){.vps-wrap .loading-ring,.vps-wrap .loading-ring::after,.vps-wrap .loading-progress::after{animation-duration:3s}}body:not(.opsgo-loaded)::before{content:"Загрузка может длиться до 10 секунд";position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding-top:74px;text-align:center;background:rgba(23,25,31,.97);color:#dfe4e9;font:700 18px/1.5 "Lucida Sans Unicode","Lucida Grande",sans-serif;animation:opsgo-loading-fade .25s ease both}
+body:not(.opsgo-loaded)::after{content:"";position:fixed;z-index:99999;left:calc(50% - 24px);top:calc(50% - 58px);width:48px;height:48px;border:3px solid rgba(93,206,198,.2);border-top-color:#5dcec6;border-right-color:#86dcd6;border-radius:50%;box-shadow:0 0 24px rgba(93,206,198,.18);animation:opsgo-spin .85s linear infinite}
+@keyframes opsgo-loading-fade{from{opacity:0}to{opacity:1}}
+
+
+
 .vps-wrap .hero h1{
     position:relative;z-index:1;
     font-size:40px;font-weight:800;letter-spacing:-.6px;
@@ -384,6 +398,7 @@ article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline
   }
 
   function showError(message) {
+    document.body.classList.add("opsgo-loaded");
     sectionRoot.replaceChildren(element("div", "section", "Не удалось загрузить данные: " + message));
   }
 
@@ -394,6 +409,7 @@ article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline
 
   const callback = "__opsgoTableData";
   window[callback] = data => {
+    document.body.classList.add("opsgo-loaded");
     try { render(data); } catch (error) { showError(error.message || String(error)); }
     delete window[callback];
   };
