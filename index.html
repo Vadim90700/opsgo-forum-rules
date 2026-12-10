@@ -410,7 +410,7 @@ article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline
         rule.append(line);
         if (article.explanation) {
           const note = element("details", "note");
-          note.append(element("summary", "", "Пояснение"));
+          note.append(element("summary", "", article.number === "3.1" ? "СПОЙЛЕР" : "Пояснение"));
           const noteBody = element("div", "body");          renderColoredText(noteBody, article.explanation);
           noteBody.style.whiteSpace = "pre-line";
           note.append(noteBody);
