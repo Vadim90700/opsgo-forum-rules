@@ -362,6 +362,25 @@ article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline
     return node;
   }
 
+    function renderColoredText(target, text) {
+    const terms = /(ОПСГО|беседа|предупреждение|выговор|увольнение|общий чёрный список|общий черный список|рецидив нарушения|обзвон|официальный ресурс проекта|беспристрастность|следящая администрация)/giu;
+    String(text || "").split("\n").forEach((rawLine, lineIndex) => {
+      if (lineIndex) target.append(document.createElement("br"));
+      let line = rawLine;
+      const bullet = line.match(/^(\s*[•◦▪–—-]\s*)/);
+      if (bullet) {
+        target.append(element("span", "colored-bullet", bullet[1]));
+        line = line.slice(bullet[1].length);
+        const split = line.match(/^(.*?)(\s[-–—]\s)(.*)$/);
+        if (split) { target.append(element("span", "colored-sanction", split[1])); target.append(element("span", "colored-muted", split[2] + split[3])); return; }
+      }
+      if (/^\s*\|?\s*Наказание\b/i.test(line)) { target.append(element("span", "colored-sanction", line)); return; }
+      line.split(terms).forEach(chunk => {
+        if (/^(ОПСГО|беседа|предупреждение|выговор|увольнение|общий чёрный список|общий черный список|рецидив нарушения|обзвон|официальный ресурс проекта|беспристрастность|следящая администрация)$/iu.test(chunk)) target.append(element("span", "colored-sanction", chunk));
+        else if (chunk) target.append(document.createTextNode(chunk));
+      });
+    });
+  }
   function render(data) {
     if (!data || !Array.isArray(data.sections)) throw new Error("Ответ таблицы имеет неверный формат."); loadingCard.hidden = true; sectionRoot.hidden = false; loadingCard.hidden = true; sectionRoot.hidden = false;
     if (data.title) {
