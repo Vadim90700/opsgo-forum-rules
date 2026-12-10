@@ -396,7 +396,60 @@ article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline
     });
   }
 
-  function showError(message) { loadingCard.hidden = true; sectionRoot.hidden = false;
+    function copyRuleNumber(id) {
+    const line = id.closest(".rule-line");
+    const copy = line && line.querySelector(".rule-copy");
+    if (!copy) return;
+    const number = id.textContent.trim();
+    const clone = copy.cloneNode(true);
+    const punishments = [...clone.querySelectorAll(".pun")].map(node => node.textContent.replace(/\s+/g, " ").trim());
+    clone.querySelectorAll(".pun").forEach(node => node.remove());
+    const body = clone.textContent.replace(/\s+/g, " ").trim();
+    const plain = number + " - " + body + punishments.map(text => " [" + text + "]").join("");
+    const escapeHtml = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const html = "<strong><span style=\"color:#5dcec6\">" + escapeHtml(number) + "</span> - <span style=\"color:#ffffff\">" + escapeHtml(body) + "</span>" + punishments.map(text => " <span style=\"color:#9999ff\">[" + escapeHtml(text) + "]</span>").join("") + "</strong>";
+    let copied = false;
+    const onCopy = event => {
+      event.clipboardData.setData("text/plain", plain);
+      event.clipboardData.setData("text/html", html);
+      event.preventDefault();
+      copied = true;
+    };
+    document.addEventListener("copy", onCopy, true);
+    const textarea = document.createElement("textarea");
+    textarea.value = plain;
+    textarea.setAttribute("readonly", "");
+    textarea.style.cssText = "position:fixed;left:-9999px;top:0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try { document.execCommand("copy"); } catch (error) {}
+    textarea.remove();
+    document.removeEventListener("copy", onCopy, true);
+    if (!copied && navigator.clipboard) {
+      if (window.ClipboardItem && navigator.clipboard.write) {
+        try {
+          const item = new ClipboardItem({
+            "text/plain": new Blob([plain], { type: "text/plain" }),
+            "text/html": new Blob([html], { type: "text/html" })
+          });
+          navigator.clipboard.write([item]).catch(() => {});
+        } catch (error) {
+          if (navigator.clipboard.writeText) navigator.clipboard.writeText(plain).catch(() => {});
+        }
+      } else if (navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(plain).catch(() => {});
+      }
+    }
+    id.classList.add("copied");
+    setTimeout(() => id.classList.remove("copied"), 600);
+  }
+
+  document.addEventListener("click", event => {
+    const id = event.target.closest(".vps-wrap .rule-line .id");
+    if (id) copyRuleNumber(id);
+  });
+
+function showError(message) { loadingCard.hidden = true; sectionRoot.hidden = false;
     
     sectionRoot.replaceChildren(element("div", "section", "Не удалось загрузить данные: " + message));
   }
