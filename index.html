@@ -390,6 +390,14 @@ article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline
         if (article.punishment) copy.append(element("span", "pun", "Наказание: " + article.punishment));
         line.append(copy);
         rule.append(line);
+        if (article.explanation) {
+          const note = element("details", "note");
+          note.append(element("summary", "", "Пояснение"));
+          const noteBody = element("div", "body", article.explanation);
+          noteBody.style.whiteSpace = "pre-line";
+          note.append(noteBody);
+          rule.append(note);
+        }
         sectionNode.append(rule);
       });
       sectionRoot.append(sectionNode);
