@@ -502,3 +502,53 @@ function showError(message) { loadingCard.hidden = true; sectionRoot.hidden = fa
 
 
 
+
+<script>
+(function(){
+  const enhance = () => {
+    document.querySelectorAll('#opsgo-sections .rule').forEach(rule => {
+      const id = rule.querySelector('.id');
+      if (!id || id.textContent.trim() !== '3.1') return;
+      const note = rule.querySelector('details.note');
+      const body = note && note.querySelector('.body');
+      if (!note || !body || body.dataset.opsgoFormatted) return;
+      const summary = note.querySelector('summary');
+      if (summary) summary.textContent = 'СПОЙЛЕР';
+      const list = body.querySelector('ul');
+      if (!list) return;
+      body.dataset.opsgoFormatted = '1';
+      list.classList.add('spoiler-list');
+      list.querySelectorAll('li').forEach(item => {
+        const match = item.textContent.trim().match(/^(.*?)(\s[-–—]\s)(предупреждение|выговор)([.!;,:]?)$/iu);
+        if (!match) return;
+        item.replaceChildren(document.createTextNode(match[1] + match[2]));
+        const sanction = document.createElement('span');
+        sanction.className = 'colored-sanction';
+        sanction.textContent = match[3];
+        item.append(sanction, document.createTextNode(match[4]));
+      });
+      let prose = '';
+      for (let node = list.nextSibling; node; node = node.nextSibling) {
+        prose += node.nodeType === Node.ELEMENT_NODE && node.tagName === 'BR' ? '\n' : (node.textContent || '');
+      }
+      for (let node = list.nextSibling; node;) { const next = node.nextSibling; node.remove(); node = next; }
+      prose = prose.trim().replace(/(?<=\.)\s+(?=В случае|Если сотрудник|При|Когда)/gu, '\n');
+      if (!prose) return;
+      const divider = document.createElement('div');
+      divider.className = 'explanation-divider';
+      body.append(divider);
+      prose.split(/\n+/).filter(Boolean).forEach(text => {
+        const paragraph = document.createElement('p');
+        paragraph.className = 'explanation-paragraph';
+        paragraph.textContent = text.trim();
+        body.append(paragraph);
+      });
+    });
+  };
+  const style = document.createElement('style');
+  style.textContent = '.vps-wrap .spoiler-list{margin-bottom:10px}.vps-wrap .explanation-divider{height:0;margin:12px 0;border-top:1px dashed var(--border)}.vps-wrap .explanation-paragraph{margin:0 0 10px;color:#dddddd;line-height:1.65}.vps-wrap .explanation-paragraph:last-child{margin-bottom:0}';
+  document.head.append(style);
+  new MutationObserver(enhance).observe(document.documentElement, {childList:true, subtree:true});
+  enhance();
+})();
+</script>
