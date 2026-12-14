@@ -482,7 +482,7 @@ article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline
         }
         line.append(copy);
         rule.append(line);
-        if (article.explanation) {
+        if (article.explanation && article.number !== "3.17") {
           const note = element("details", "note");
           note.append(element("summary", "", article.number === "3.1" ? "СПОЙЛЕР" : "Пояснение"));
           const noteBody = element("div", "body");          renderColoredText(noteBody, article.explanation);
