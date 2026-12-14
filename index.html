@@ -206,6 +206,8 @@
     margin:2px 0 0 4px;
     vertical-align:baseline;
   }
+.vps-wrap .pun.inline-punishment{display:inline;color:#9999ff;background:none;border:0;border-radius:0;padding:0;margin:0 0 0 4px;vertical-align:baseline;white-space:normal;overflow-wrap:anywhere}
+.vps-wrap .rule > .pun{display:block;box-sizing:border-box;width:fit-content;max-width:calc(100% - 72px);white-space:normal;overflow-wrap:anywhere;margin:8px 0 0 72px;vertical-align:top}
 .vps-wrap details.note{
     margin:12px 0 0 58px;
     background:var(--card-2);
@@ -239,6 +241,17 @@
     padding:4px 18px 15px 46px;
     color:var(--muted);font-size:14px;font-weight:600;
   }
+.vps-wrap .rule-copy > details.note.source-spoiler{margin-left:0}
+.vps-wrap details.note.source-spoiler .body{padding-left:12px}
+.vps-wrap .numbered-list details.note.source-spoiler{margin-left:0}
+.vps-wrap .rule-body{font-size:14.5px;font-weight:600;color:#dddddd;white-space:pre-line}
+.vps-wrap .rule-body p{margin:0 0 8px}
+.vps-wrap .rule > .pun{width:auto;max-width:calc(100% - 72px);overflow-wrap:anywhere;white-space:normal}
+.vps-wrap .rule-copy > .rule-body{display:block;min-width:0;overflow-wrap:anywhere}
+.vps-wrap .rule-copy > details.note.source-spoiler{width:100%;box-sizing:border-box}
+.vps-wrap .rule-copy > details.note.source-spoiler .body{padding:4px 12px 14px}
+.vps-wrap .rule-copy > .pun{display:inline-block;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
+.vps-wrap .rule > details.note.source-spoiler{margin-left:72px;max-width:calc(100% - 72px);box-sizing:border-box}
 .vps-wrap .note-copy{
     position:absolute;left:12px;top:5px;
     cursor:pointer;user-select:none;
@@ -317,7 +330,11 @@
   .vps-wrap .rule-copy { min-width:0; flex:1; overflow-wrap:anywhere; }
   .vps-wrap .rule-copy > strong { display:block; margin:0 0 5px; color:var(--text); font-size:14.5px; line-height:1.4; }
   .vps-wrap .rule-line p { display:block; margin:0; color:#dddddd; font-size:14px; line-height:1.5; font-weight:600; overflow-wrap:anywhere; }
+  .vps-wrap .rule-body { font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
+  .vps-wrap .rule-body p { font-size:14px; line-height:1.5; }
   .vps-wrap .pun { display:inline-block; max-width:100%; margin:8px 0 0; padding:4px 8px; white-space:normal; font-size:12px; line-height:1.4; }
+  .vps-wrap .rule > .pun { display:block; max-width:calc(100% - 57px); margin-left:57px; }
+  .vps-wrap .rule > details.note.source-spoiler { max-width:calc(100% - 57px); margin-left:57px; }
   .vps-wrap details.note { margin:10px 0 0 57px; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:9px; background:var(--card-2); }
   .vps-wrap details.note summary { display:flex; gap:8px; padding:9px 10px; font-size:12px; }
   .vps-wrap details.note summary::before { width:19px; height:19px; flex:0 0 19px; }
@@ -338,6 +355,10 @@
   .vps-wrap .rule-line .id { flex-basis:44px; min-height:30px; font-size:12px; }
   .vps-wrap .rule-copy > strong { font-size:14px; }
   .vps-wrap .rule-line p { font-size:13.5px; }
+  .vps-wrap .rule-body { font-size:13.5px; }
+  .vps-wrap .rule-body p { font-size:13.5px; }
+  .vps-wrap .rule > .pun { max-width:calc(100% - 51px); margin-left:51px; }
+  .vps-wrap .rule > details.note.source-spoiler { max-width:calc(100% - 51px); margin-left:51px; }
   .vps-wrap details.note { margin-left:51px; }
 }
 
@@ -352,7 +373,10 @@ article:has(.vps-wrap) .cAuthorPane{display:none!important}
 article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline-start:0!important}
 .vps-wrap .numbered-list{margin:4px 0 4px 24px;padding:0;list-style-type:decimal;color:#dddddd}.vps-wrap .numbered-list li{padding-left:3px;margin:5px 0;color:#dddddd}.vps-wrap .hero{padding:30px 32px 0;border:0;border-radius:0;background:transparent;margin-bottom:34px}.vps-wrap .server-brand{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 auto 18px;width:max-content;color:var(--accent);font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(38px,5vw,62px);font-weight:900;line-height:1;letter-spacing:-1.5px;text-transform:uppercase;text-shadow:5px 5px 0 #07090c}.vps-wrap .server-brand .server-number{color:#050608;font-size:1.28em;line-height:.8;text-shadow:3px 4px 0 var(--accent)}.vps-wrap .hero h1{font-size:clamp(24px,3.2vw,38px);font-weight:800;letter-spacing:.1px;line-height:1.2;text-transform:uppercase;color:var(--accent);margin-bottom:0}.vps-wrap .hero h1::after{content:none}.vps-wrap .hero p{display:none}.vps-wrap .rules-divider{margin-top:24px}@media(max-width:768px){.vps-wrap .hero{padding:22px 14px 0;margin-bottom:20px}.vps-wrap .server-brand{gap:5px;margin-bottom:14px;font-size:clamp(36px,12vw,50px)}.vps-wrap .hero h1{font-size:clamp(22px,6.2vw,30px);letter-spacing:0;margin-bottom:0;color:var(--accent);-webkit-text-fill-color:var(--accent)}.vps-wrap .rules-divider{margin:18px 0 0}}.vps-wrap .requirements-rule .colored-list li{color:#95a5a6}.vps-wrap .requirements-rule .colored-list li::marker{color:#dddddd}</style></head><body><div class="vps-wrap"><div class="wrap"><div class="hero"><div class="server-brand" aria-label="Первый сервер"><span class="server-number">1</span><span>СЕРВЕР</span></div><h1 id="opsgo-title">ОБЩИЕ ПРАВИЛА ДЛЯ СОТРУДНИКОВ ГОСОРГАНИЗАЦИЙ</h1><p id="opsgo-preamble">ОПСГО · Государственные организации первого сервера</p><div class="rules-divider">&nbsp;</div></div><div class="toc" id="opsgo-toc"><h2>Содержание</h2><div class="toc-count" id="toc-count">Загрузка…</div><div class="toc-grid" id="toc-grid"></div></div><div class="loading-card" id="loading-card" role="status" aria-live="polite"><div class="loading-ring" aria-hidden="true"></div><div class="loading-title">Загружаем правила</div><div class="loading-copy">Загрузка может длиться до 10 секунд</div><div class="loading-progress" aria-hidden="true"></div></div><div id="opsgo-sections" hidden><div class="section"><p>Загружаем правила из таблицы…</p></div></div><div class="footer"><b>ОПСГО · MTA Province</b><div id="opsgo-signature" style="white-space:pre-line;margin-top:12px;"></div></div></div></div><script>
 (() => {
-  const endpoint = "https://script.google.com/macros/s/AKfycbwFdncxLMsno00RRcygczsgAQTovOv2UIpcd9dIMC1PTVeq2rTp1AZ06TlqaDg_cKnlZQ/exec";
+  const spreadsheetId = "1Hr3c3BcW8PHpIVfp0Fh3jMHaZgPZPk7wTgpT8A8qjzw";
+  const sheetUrl = (sheet, callback) => "https://docs.google.com/spreadsheets/d/" + spreadsheetId +
+    "/gviz/tq?tqx=" + encodeURIComponent("out:json;responseHandler:" + callback) +
+    "&sheet=" + encodeURIComponent(sheet);
   const tocGrid = document.getElementById("toc-grid");
   const sectionRoot = document.getElementById("opsgo-sections"); const loadingCard = document.getElementById("loading-card");
 
@@ -400,12 +424,62 @@ article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline
         const copy = element("div", "rule-copy");
         copy.style.whiteSpace = "pre-line";
         if (article.title) copy.append(element("strong", "", article.title));
-        if (article.text) {
-          const body = element("p");          renderColoredText(body, article.text);
+        let body = null;
+        if (article.text || article.punishment) {
+          body = element("p");
+          if (article.text) renderColoredText(body, article.text);
+          if (article.punishment) body.append(element("span", "pun inline-punishment", " | Наказание - " + article.punishment));
           body.style.whiteSpace = "pre-line";
           copy.append(body);
         }
-        if (article.punishment) copy.append(element("span", "pun", "Наказание: " + article.punishment));
+        if (article.number === "1.5" && article.explanation) {
+          const explanation = element("div", "rule-body");
+          renderColoredText(explanation, article.explanation);
+          copy.append(explanation);
+        }
+        if (article.number === "3.17" && article.explanation) {
+          const pieces = article.explanation.split(/(?=Если Вы считаете,)/);
+          const spoiler = element("details", "note source-spoiler");
+          spoiler.append(element("summary", "", "Скрыть контент"));
+          const spoilerBody = element("div", "body rule-body");
+          const full = pieces[0] || article.explanation;
+          const noteAt = full.indexOf("Примечание:");
+          const responderAt = full.indexOf("Сотрудник, который реагирует на наводку, обязан отписать:");
+          const executesAt = full.indexOf("Исполняет наводку первый сотрудник");
+          const renderPart = (parent, value) => { if (value && value.trim()) { const p = element("p", "rule-body"); renderColoredText(p, value.trim()); parent.append(p); } };
+          if (noteAt >= 0 && responderAt > noteAt && executesAt > responderAt) {
+            renderPart(spoilerBody, full.slice(0, noteAt));
+            const firstExampleAt = full.indexOf("((", noteAt);
+            renderPart(spoilerBody, firstExampleAt > noteAt ? full.slice(noteAt, firstExampleAt) : full.slice(noteAt, responderAt));
+            const examples = element("details", "note source-spoiler"); examples.append(element("summary", "", "Скрыть контент"));
+            const examplesBody = element("div", "body rule-body");
+            renderColoredText(examplesBody, full.slice(firstExampleAt, responderAt).trim()); examples.append(examplesBody); spoilerBody.append(examples);
+            const replyAt = full.indexOf("((", responderAt);
+            renderPart(spoilerBody, replyAt > responderAt ? full.slice(responderAt, replyAt) : full.slice(responderAt, executesAt));
+            const reply = element("details", "note source-spoiler"); reply.append(element("summary", "", "Скрыть контент"));
+            const replyBody = element("div", "body rule-body"); renderColoredText(replyBody, full.slice(replyAt, executesAt).trim()); reply.append(replyBody); spoilerBody.append(reply);
+            renderPart(spoilerBody, full.slice(executesAt));
+          } else renderColoredText(spoilerBody, full);
+          spoiler.append(spoilerBody);
+          copy.append(spoiler);
+          if (pieces[1]) { const ending = element("p", "rule-body"); renderColoredText(ending, pieces[1]); copy.append(ending); }
+        }
+        if (article.supplement && article.number === "1.5") {
+          const spoiler = element("details", "note source-spoiler");
+          spoiler.append(element("summary", "", "Цитата"));
+          const spoilerBody = element("div", "body rule-body"); renderColoredText(spoilerBody, article.supplement);
+          spoiler.append(spoilerBody); copy.append(spoiler);
+        }
+        if (article.supplement && article.number !== "1.5") {
+          const supplement = element("div", article.sourceSpoiler ? "rule-body" : "rule-body");
+          renderColoredText(supplement, article.supplement);
+          if (article.sourceSpoiler) {
+            const spoiler = element("details", "note source-spoiler");
+            spoiler.append(element("summary", "", "Скрыть контент"));
+            const spoilerBody = element("div", "body rule-body"); spoilerBody.append(supplement);
+            spoiler.append(spoilerBody); copy.append(spoiler);
+          } else copy.append(supplement);
+        }
         line.append(copy);
         rule.append(line);
         if (article.explanation) {
@@ -426,9 +500,10 @@ article:has(.vps-wrap) .ipsComment_content{margin-left:0!important;margin-inline
     const line = id.closest(".rule-line");
     const copy = line && line.querySelector(".rule-copy");
     if (!copy) return;
+    const rule = line.closest(".rule");
     const number = id.textContent.trim();
     const clone = copy.cloneNode(true);
-    const punishments = [...clone.querySelectorAll(".pun")].map(node => node.textContent.replace(/\s+/g, " ").trim());
+    const punishments = [...(rule || copy).querySelectorAll(".pun")].map(node => node.textContent.replace(/\s+/g, " ").trim());
     clone.querySelectorAll(".pun").forEach(node => node.remove());
     const body = clone.textContent.replace(/\s+/g, " ").trim();
     const plain = number + " - " + body + punishments.map(text => " [" + text + "]").join("");
@@ -480,21 +555,71 @@ function showError(message) { loadingCard.hidden = true; sectionRoot.hidden = fa
     sectionRoot.replaceChildren(element("div", "section", "Не удалось загрузить данные: " + message));
   }
 
-  if (!endpoint.startsWith("https://script.google.com/macros/s/")) {
-    showError("вставьте URL развёрнутого Apps Script в переменную endpoint.");
-    return;
+  function getSheetRows(sheet, slot) {
+    return new Promise((resolve, reject) => {
+      const callback = "__opsgoSheet" + slot + "_" + Date.now();
+      const script = document.createElement("script");
+      const cleanup = () => { delete window[callback]; script.remove(); };
+      window[callback] = response => {
+        cleanup();
+        if (!response || response.status !== "ok" || !response.table) {
+          reject(new Error("Google Sheets вернул неверный ответ для листа «" + sheet + "»."));
+          return;
+        }
+        resolve((response.table.rows || []).map(row => (row.c || []).map(cell => {
+          if (!cell) return "";
+          const value = cell.f != null ? cell.f : cell.v;
+          return value == null ? "" : String(value);
+        })));
+      };
+      script.onerror = () => { cleanup(); reject(new Error("Не удалось загрузить лист «" + sheet + "».")); };
+      script.src = sheetUrl(sheet, callback);
+      document.head.appendChild(script);
+    });
   }
 
-  const callback = "__opsgoTableData";
-  window[callback] = data => {
-    
-    try { render(data); } catch (error) { showError(error.message || String(error)); }
-    delete window[callback];
-  };
-  const loader = document.createElement("script");
-  loader.onerror = () => showError("проверьте доступ и URL веб-приложения.");
-  loader.src = endpoint + (endpoint.includes("?") ? "&" : "?") +
-    "callback=" + encodeURIComponent(callback) + "&_=" + Date.now();
-  document.head.appendChild(loader);
+  function makePageData(rulesRows, headerRows) {
+    const header = {};
+    headerRows.forEach(row => { if (row[0]) header[row[0].trim().toLowerCase()] = row[1] || ""; });
+    const sections = [];
+    let current = null;
+    rulesRows.forEach(row => {
+      const chapterNumber = (row[0] || "").trim();
+      const chapterTitle = (row[1] || "").trim();
+      const articleNumber = (row[2] || "").trim();
+      if (/трататата|биба|боба/i.test(row.join(" "))) return;
+      if (chapterNumber && chapterTitle) {
+        current = { number: chapterNumber, title: chapterTitle, articles: [] };
+        sections.push(current);
+      } else if (articleNumber && current && ((row[3] || row[4] || "").trim())) {
+        let title = (row[3] || "").trim();
+        let text = (row[4] || "").trim();
+        let punishment = "";
+        const inlinePunishment = text.match(/\s*\|\s*Наказание\s*[-:–]?\s*(.+)$/iu);
+        if (inlinePunishment) { punishment = inlinePunishment[1].trim(); text = text.slice(0, inlinePunishment.index).trim(); }
+        const explanation = (row[5] || "").trim();
+        const supplement = (row[6] || "").trim();
+        const columnHPunishment = (row[7] || "").trim().match(/^\s*\|?\s*Наказание\s*[-:–]?\s*(.+)$/iu);
+        if (columnHPunishment) punishment = columnHPunishment[1].trim();
+        else if ((row[7] || "").trim()) punishment = (row[7] || "").trim();
+        if ((articleNumber === "1.5" || articleNumber === "3.17") && !title && supplement) { title = text; text = ""; }
+        const spoilerArticles = new Set(["3.1","3.4","3.5","3.12","3.13","3.15","3.17","3.18","3.19","3.20","3.22","4.2","4.3","4.4","5.5"]);
+        current.articles.push({ number: articleNumber, title, text, punishment, explanation, supplement, sourceSpoiler: spoilerArticles.has(articleNumber) });
+      }
+    });
+    return {
+      title: header["название"] || "",
+      preamble: header["преамбула"] || "",
+      signature: header["подпись"] || "",
+      sections: sections.filter(section => section.articles.length)
+    };
+  }
+
+  Promise.all([getSheetRows("Закон", "rules"), getSheetRows("Шапка и подпись", "header")])
+    .then(([rulesRows, headerRows]) => render(makePageData(rulesRows, headerRows)))
+    .catch(error => {
+      console.error("ОПСГО: ошибка загрузки таблицы", error);
+      showError("не удалось прочитать Google-таблицу. Проверьте, что доступ к ней открыт для просмотра по ссылке.");
+    });
 })();
-</script><script>(function(){const enhance=()=>{document.querySelectorAll('#opsgo-sections .rule').forEach(rule=>{const id=rule.querySelector('.id');if(!id||id.textContent.trim()!=='3.1')return;const note=rule.querySelector('details.note'),body=note&&note.querySelector('.body');if(!note||!body||body.dataset.opsgoFormatted)return;const summary=note.querySelector('summary');if(summary)summary.textContent='СПОЙЛЕР';const list=body.querySelector('ul');if(!list)return;body.dataset.opsgoFormatted='1';list.classList.add('spoiler-list');list.querySelectorAll('li').forEach(item=>{const match=item.textContent.trim().match(/^(.*?)(\s*[-–—]\s*)(предупреждение|выговор)([.!;,:]?)$/iu);if(!match)return;item.replaceChildren(document.createTextNode(match[1]+' — '));const sanction=document.createElement('span');sanction.className='colored-sanction';sanction.textContent=match[3];item.append(sanction,document.createTextNode(match[4]));});const parts=[];let part='';for(let node=list.nextSibling;node;node=node.nextSibling){if(node.nodeType===Node.ELEMENT_NODE&&node.tagName==='BR'){if(part.trim())parts.push(part.trim());part='';}else part+=node.textContent||'';}if(part.trim())parts.push(part.trim());for(let node=list.nextSibling;node;){const next=node.nextSibling;node.remove();node=next;}const paragraphs=parts.flatMap(text=>text.split(/(?<=\.)\s+(?=В случае|Если сотрудник|При|Когда)/u)).filter(Boolean);if(paragraphs.length){const divider=document.createElement('div');divider.className='explanation-divider';body.append(divider);paragraphs.forEach(text=>{const p=document.createElement('p');p.className='explanation-paragraph';p.textContent=text.trim();body.append(p);});});};const style=document.createElement('style');style.textContent='.vps-wrap .spoiler-list{margin-bottom:10px}.vps-wrap .explanation-divider{height:0;margin:12px 0;border-top:1px dashed var(--border)}.vps-wrap .explanation-paragraph{margin:0 0 10px;color:#dddddd;line-height:1.65}.vps-wrap .explanation-paragraph:last-child{margin-bottom:0}';document.head.append(style);new MutationObserver(enhance).observe(document.documentElement,{childList:true,subtree:true});enhance();})();</script><script>(function(){const paint=()=>{document.querySelectorAll('#opsgo-sections .rule').forEach(rule=>{const id=rule.querySelector('.id');if(!id)return;const number=id.textContent.trim();if(number==='3.1'){const note=rule.querySelector('details.note'),list=note&&note.querySelector('.body ul');if(!list||list.dataset.opsgoSanctions)return;list.dataset.opsgoSanctions='1';list.querySelectorAll('li').forEach(item=>{const match=item.textContent.trim().match(/^(.*?)(предупреждение|выговор)\s*([.!;,:]?)$/iu);if(!match||!/[—–-]\s*$/.test(match[1]))return;const prefix=match[1].replace(/\s*[—–-]\s*$/u,' — ');item.replaceChildren(document.createTextNode(prefix));const sanction=document.createElement('span');sanction.className='colored-sanction';sanction.textContent=match[2];item.append(sanction,document.createTextNode(match[3]));});}rule.querySelectorAll('ul li').forEach(item=>{if(item.dataset.opsgoGlossary)return;const match=item.textContent.trim().match(/^(рецидив нарушения|обзвон|официальный ресурс проекта|беспристрастность|следящая администрация)\s*([—–-])\s*(.*)$/iu);if(!match)return;item.dataset.opsgoGlossary='1';item.replaceChildren();const term=document.createElement('span');term.className='colored-sanction';term.textContent=match[1];const definition=document.createElement('span');definition.className='colored-muted';definition.textContent=' — '+match[3];item.append(term,definition);});});};new MutationObserver(paint).observe(document.documentElement,{childList:true,subtree:true});paint();})();</script></body></html>
+</script></body></html>
